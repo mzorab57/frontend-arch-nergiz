@@ -1,64 +1,64 @@
-import api from './axios';
+import api from '@/lib/axios'
 
-// Get all portfolio images with optional filters
-export const getPortfolioImages = async (params = {}) => {
-  const response = await api.get('/portfolio_images/', { params });
-  return response.data;
-};
+export async function listPortfolioImages(params = {}) {
+  const { data } = await api.get('/portfolio-images', { params })
+  return data
+}
 
-// Get portfolio images by portfolio ID
-export const getPortfolioImagesByPortfolioId = async (portfolioId) => {
-  const response = await api.get(`/portfolio_images/?portfolio_id=${portfolioId}`);
-  return response.data;
-};
+export async function createPortfolioImage(payload) {
+  // Support file upload (single image) or multiple files under `images`
+  if (payload?.image instanceof File || (Array.isArray(payload?.images) && payload.images.some((f) => f instanceof File))) {
+    const fd = new FormData()
+    if (payload.portfolio_id != null) fd.append('portfolio_id', String(payload.portfolio_id))
+    if (payload.image instanceof File) {
+      fd.append('image', payload.image)
+    }
+    if (Array.isArray(payload.images)) {
+      payload.images.forEach((f) => {
+        if (f instanceof File) fd.append('images[]', f)
+      })
+    }
+    if (payload.primary_index != null) fd.append('primary_index', String(payload.primary_index))
+    if (payload.is_primary != null) fd.append('is_primary', String(Boolean(payload.is_primary)))
+    const { data } = await api.post('/portfolio-images', fd)
+    return data
+  }
+  // JSON payload (URL string or array of URLs)
+  const body = {
+    portfolio_id: payload?.portfolio_id,
+    image: payload?.image,
+    images: payload?.images,
+    is_primary: payload?.is_primary,
+    primary_index: payload?.primary_index,
+  }
+  const { data } = await api.post('/portfolio-images', body)
+  return data
+}
 
-// Get single portfolio image by ID
-export const getPortfolioImageById = async (id) => {
-  const response = await api.get(`/portfolio_images/?id=${id}`);
-  return response.data;
-};
+export async function updatePortfolioImage(payload) {
+  if (payload?.id == null) throw new Error('Portfolio image ID is required for update')
+  // If a new file is provided, send multipart/form-data via PUT
+  if (payload?.image instanceof File) {
+    const fd = new FormData()
+    fd.append('portfolio_id', String(payload.portfolio_id ?? ''))
+    fd.append('image', payload.image)
+    if (payload.is_primary != null) fd.append('is_primary', String(Boolean(payload.is_primary)))
+    const { data } = await api.put(`/portfolio-images/${payload.id}`, fd)
+    return data
+  }
+  // Otherwise, send JSON
+  const body = {
+    id: payload.id,
+    portfolio_id: payload.portfolio_id,
+    image: payload.image, // existing image path or URL
+    is_primary: payload.is_primary,
+  }
+  const { data } = await api.put(`/portfolio-images/${payload.id}`, body)
+  return data
+}
 
-// Create new portfolio image
-export const createPortfolioImage = async (formData) => {
-  const response = await api.post('/portfolio_images/', formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-  });
-  return response.data;
-};
-
-// Update portfolio image
-export const updatePortfolioImage = async (id, data) => {
-  const response = await api.put(`/portfolio_images/`, {
-    id,
-    ...data
-  });
-  return response.data;
-};
-
-// Delete portfolio image
-export const deletePortfolioImage = async (id) => {
-  const response = await api.delete('/portfolio_images/', {
-    data: { id }
-  });
-  return response.data;
-};
-
-// Set primary image
-export const setPrimaryImage = async (id) => {
-  const response = await api.put('/portfolio_images/', {
-    id,
-    is_primary: 1
-  });
-  return response.data;
-};
-
-// Update display order
-export const updateDisplayOrder = async (id, displayOrder) => {
-  const response = await api.put('/portfolio_images/', {
-    id,
-    display_order: displayOrder
-  });
-  return response.data;
-};
+export async function deletePortfolioImage(id) {
+  // Send ID in JSON body to align with backend DELETE handler that supports body payload
+  const { data } = await api.delete('/portfolio-images', { data: { id } })
+  return data
+}

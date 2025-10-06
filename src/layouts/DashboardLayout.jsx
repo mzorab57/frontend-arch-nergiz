@@ -6,7 +6,7 @@ import clsx from 'clsx';
 const nav = [
   { to: '/dashboard', label: 'Overview', icon: '🏠', color: 'from-blue-500 to-blue-600' },
   { to: '/categories', label: 'Categories', icon: '🗂️', color: 'from-purple-500 to-purple-600' },
-  { to: '/portfolio', label: 'Fortfolio', icon: '📦', color: 'from-green-500 to-green-600' },
+  { to: '/portfolio', label: 'Portfolio', icon: '📦', color: 'from-green-500 to-green-600' },
   { to: '/services', label: 'Services', icon: '📋', color: 'from-amber-500 to-amber-600' },
   { to: '/portfolio-images', label: 'Portfolio Images', icon: '🖼️', color: 'from-teal-500 to-teal-600' },
   { to: '/contacts', label: 'Contacts', icon: '🔖', color: 'from-yellow-500 to-yellow-600' },
