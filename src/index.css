@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom globals */
+html, body, #root {
+  height: 100%;
+}
+
+/* Example typography overrides (optional) */
+/* .title-gradient { @apply bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent; } */
