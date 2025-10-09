@@ -4,7 +4,7 @@ import { usePortfolioImages } from '../../store/portfolioImages'
 import PortfolioImageForm from '../../components/PortfolioImageForm'
 import { toast } from 'react-toastify'
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost/api-nergiz'
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://nergizkhalid.com/api-nergiz'
 
 export default function PortfolioImagesList() {
   const { items: portfolios, fetch: fetchPortfolios } = usePortfolio()

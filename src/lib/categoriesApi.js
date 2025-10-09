@@ -1,9 +1,6 @@
-import axios from 'axios'
+import api from '@/lib/axios'
 
-const api = axios.create({
-  baseURL: 'http://localhost/api-nergiz',
-  headers: { 'Content-Type': 'application/json' },
-})
+
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token')

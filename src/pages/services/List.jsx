@@ -12,7 +12,7 @@ export default function List() {
     { key: 'name', label: 'Name' },
     { key: 'description', label: 'Description' },
     { key: 'image', label: 'Image', render: (value) => {
-      const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost/api-nergiz'
+      const base = import.meta.env.VITE_API_BASE_URL || 'https://nergizkhalid.com/api-nergiz'
       const src = typeof value === 'string' && value
         ? (value.startsWith('http') ? value : `${base}/${value}`)
         : null

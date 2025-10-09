@@ -2,7 +2,7 @@ import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost/api-nergiz',
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'https://nergizkhalid.com/api-nergiz',
   withCredentials: false
 });
 
@@ -44,7 +44,7 @@ api.interceptors.response.use(
       refreshing = true;
       try {
         const res = await axios.post(
-          `${import.meta.env.VITE_API_BASE_URL || 'http://localhost/api-nergiz'}/auth/refresh`,
+          `${import.meta.env.VITE_API_BASE_URL || 'https://nergizkhalid.com/api-nergiz'}/auth/refresh`,
           { refresh_token: refreshToken }
         );
         const newToken = res.data?.access_token;
