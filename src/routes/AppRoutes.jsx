@@ -6,7 +6,7 @@ import DashboardLayout from '@/layouts/DashboardLayout';
 import DashboardHome from '@/pages/dashboard/Home';
 import PortfolioList from '@/pages/portfolio/List';
 import CategoriesList from '@/pages/categories/List';
-import SubcategoriesList from '@/pages/subcategories/List';
+
 import UsersList from '@/pages/users/List';
 import ServicesList from '@/pages/services/List';
 import PortfolioImagesList from '@/pages/portfolioImages/List';
@@ -26,7 +26,7 @@ export default function AppRoutes() {
           <Route path="/dashboard" element={<DashboardHome />} />
           <Route path="/portfolio" element={<PortfolioList />} />
           <Route path="/categories" element={<CategoriesList />} />
-          <Route path="/subcategories" element={<SubcategoriesList />} />
+         
           <Route path="/services" element={<ServicesList />} />
           <Route path="/users" element={<UsersList />} />
           <Route path="/portfolio-images" element={<PortfolioImagesList />} />
